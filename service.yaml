@@ -1,0 +1,17 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: quiz-app
+  annotations:
+    run.googleapis.com/ingress: all # Permite tráfico
+spec:
+  template:
+    spec:
+      containers:
+      - image: gcr.io/PROYECTO_HORSE/quiz-app
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DB_USER
+          value: "postgres"
+        # Aquí irán las conexiones a Cloud SQL después

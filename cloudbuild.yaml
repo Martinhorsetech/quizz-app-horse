@@ -1,0 +1,28 @@
+steps:
+  # 1. Construir la imagen del contenedor
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/quiz-app', '.']
+
+  # 2. Subir la imagen al registro (Artifact Registry)
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/quiz-app']
+
+  # 3. Desplegar en Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'quiz-app-service'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/quiz-app'
+      - '--region'
+      - 'europe-west1' # Cambia esto a la región de HORSE
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated' # IAP se encargará de la seguridad después
+      - '--port'
+      - '8080'
+
+images:
+  - 'gcr.io/$PROJECT_ID/quiz-app'
